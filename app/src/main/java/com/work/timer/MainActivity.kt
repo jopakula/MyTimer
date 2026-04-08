@@ -1,5 +1,6 @@
 package com.work.timer
 
+import android.graphics.Color
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.widget.Button
@@ -7,8 +8,11 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.textfield.TextInputLayout
+import com.work.timer.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
 
     private lateinit var button: Button
     private lateinit var textView: TextView
@@ -16,7 +20,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var textInputLayout: TextInputLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+//        setContentView(R.layout.activity_main)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.run {
+            textView2.text = "Timer"
+            button2.setOnClickListener {
+                it.backgroundTintList = getColorStateList(R.color.design_default_color_error)
+                textView2.setTextColor(Color.WHITE)
+            }
+
+        }
 
         button = findViewById(R.id.button)
         textView = findViewById(R.id.textView)
